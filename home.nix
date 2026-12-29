@@ -16,9 +16,12 @@ in
     jq        # json on the command line
     lazygit
     neovim
+    nodejs_24
   ];
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
+  # node@24 is keg-only in Homebrew, so it is not linked into /opt/homebrew/bin.
+  home.sessionPath = [ "/opt/homebrew/opt/node@24/bin" ];
 
   programs.zsh = {
     enable = true;
